@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- A line of latitude and a meridian make a T. The dot is what Terrametry tracks: its colour changes with the topic. -->
+  <mask id="lines" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+    <path d="M0 0H48V48H0Z" fill="#fff" />
+    <path d="M-5.46 30.47 Q19.50 7.86 51.25 12.51 M21.17 14.55 Q30.41 31.91 31.42 57.88" fill="none" stroke="#000" stroke-width="5.57" />
+    <circle cx="42.49" cy="11.74" r="7.42" />
+  </mask>
+  <circle cx="23.79" cy="24.00" r="22.79" fill="#f6faff" mask="url(#lines)" />
+  <circle cx="42.49" cy="11.74" r="4.51" fill="#ff8846" />
+</svg>

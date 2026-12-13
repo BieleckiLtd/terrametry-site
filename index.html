@@ -1,29 +1,132 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <title>Terrametry: our planet, live</title>
-    <meta name="description" content="A live 3D view of almost 17,000 satellites around Earth. Free to watch on YouTube, day and night." />
-    <link rel="canonical" href="https://terrametry.org/" />
-    <link rel="icon" href="/favicon.svg" />
-    <style>
-      body { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem; background: #03060c; color: #e8eefa; font: 1.0625rem/1.6 system-ui, sans-serif }
-      a { color: #ffac72 }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Terrametry: our planet, live</h1>
-      <p>Almost 17,000 active satellites are flying around Earth right now. Terrametry shows where they are, in a live 3D view on YouTube, day and night.</p>
-      <p><a href="https://www.youtube.com/@Terrametry/live">Watch the live stream on YouTube</a></p>
-      <h2>How the stream gets to YouTube</h2>
-      <p>A small tool called Terrametry uploader starts and ends our live broadcasts and uploads our videos to our own YouTube channel. It uses YouTube API Services. Only we use it. Visitors never sign in, and it never sees their data.</p>
-      <p>The full website is coming soon.</p>
-    </main>
-    <footer>
-      <p><a href="/privacy/">Privacy policy</a> · <a href="mailto:hello@terrametry.org">hello@terrametry.org</a></p>
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terrametry: our planet, live</title>
+  <meta name="description" content="A live 3D view of almost 17,000 satellites around Earth. Free to watch on YouTube, day and night. Also for schools, museums and events.">
+  <link rel="canonical" href="https://terrametry.org/">
+  <meta name="theme-color" content="#05070b">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Terrametry">
+  <meta property="og:url" content="https://terrametry.org/">
+  <meta property="og:title" content="Terrametry: our planet, live">
+  <meta property="og:description" content="A live 3D view of almost 17,000 satellites around Earth. Free to watch on YouTube, day and night. Also for schools, museums and events.">
+  <meta property="og:image" content="https://terrametry.org/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Terrametry: our planet, live">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Terrametry: our planet, live">
+  <meta name="twitter:description" content="A live 3D view of almost 17,000 satellites around Earth. Free to watch on YouTube, day and night. Also for schools, museums and events.">
+  <meta name="twitter:image" content="https://terrametry.org/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Terrametry: our planet, live">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/player.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/assets/terrametry.svg" width="48" height="48" alt="Terrametry">
+      <span class="brand-name" aria-hidden="true">Terrametry</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#see">What you see</a>
+      <a href="#screens">Put it on your screen</a>
+      <a href="/privacy/">Privacy policy</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="opening" id="opening">
+      <div class="view" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/pass-828.avif 828w, /assets/pass-1280.avif 1280w, /assets/pass-1800.avif 1800w" sizes="max(100vw, 60svh)">
+          <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="/assets/pass-828.webp 828w, /assets/pass-1280.webp 1280w, /assets/pass-1800.webp 1800w" sizes="max(100vw, 60svh)">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/assets/pass-828.jpg 828w, /assets/pass-1280.jpg 1280w, /assets/pass-1800.jpg 1800w" sizes="max(100vw, 60svh)">
+          <source type="image/avif" srcset="/assets/horizon-1440.avif 1440w, /assets/horizon-1920.avif 1920w, /assets/horizon-2560.avif 2560w, /assets/horizon-3840.avif 3840w" sizes="max(100vw, 160svh)">
+          <source type="image/webp" srcset="/assets/horizon-1440.webp 1440w, /assets/horizon-1920.webp 1920w, /assets/horizon-2560.webp 2560w, /assets/horizon-3840.webp 3840w" sizes="max(100vw, 160svh)">
+          <img src="/assets/horizon-1920.jpg" srcset="/assets/horizon-1440.jpg 1440w, /assets/horizon-1920.jpg 1920w, /assets/horizon-2560.jpg 2560w, /assets/horizon-3840.jpg 3840w" width="1920" height="1200" alt="" fetchpriority="high">
+        </picture>
+        <div class="orbit"><span></span></div>
+      </div>
+      <div class="intro">
+        <h1>Our planet, live<span>.</span></h1>
+        <p class="lead">Almost 17,000 active satellites are flying around Earth right now. Terrametry shows where they are, day and night.</p>
+        <div class="actions">
+          <div class="player" id="player">
+            <a class="watch" id="watch" href="https://www.youtube.com/@Terrametry/live">Watch live</a>
+          </div>
+          <a class="youtube-link" href="https://www.youtube.com/@Terrametry/live">Open on YouTube</a>
+        </div>
+        <p class="player-note">The video loads from YouTube when you press play.</p>
+      </div>
+      <a href="#see" class="down" aria-label="What you see"></a>
+    </section>
+
+    <section class="see" id="see" aria-labelledby="see-heading">
+      <h2 id="see-heading">What you see</h2>
+      <picture class="constellation">
+        <source type="image/avif" srcset="/assets/constellation-640.avif 640w, /assets/constellation-1000.avif 1000w, /assets/constellation-1536.avif 1536w" sizes="(max-width: 760px) 100vw, 50vw">
+        <source type="image/webp" srcset="/assets/constellation-640.webp 640w, /assets/constellation-1000.webp 1000w, /assets/constellation-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 50vw">
+        <img src="/assets/constellation-1000.jpg" srcset="/assets/constellation-640.jpg 640w, /assets/constellation-1000.jpg 1000w, /assets/constellation-1536.jpg 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="910" alt="" loading="lazy">
+      </picture>
+      <div class="see-grid">
+        <div class="see-item">
+          <h3>One spacecraft at a time.</h3>
+          <p>The camera flies from satellite to satellite: space stations, telescopes, weather satellites. You see how high each one is, how fast it flies and what it does.</p>
+        </div>
+        <div class="see-item">
+          <h3>Answers to good questions.</h3>
+          <p>Why doesn't it fall down? How thick is our air? How big is Starlink? Short explainers, drawn on the globe itself.</p>
+        </div>
+        <div class="see-item">
+          <h3>Rocket launches.</h3>
+          <p>Before a rocket lifts off, the tour goes to the launch site and counts down.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens" id="screens" aria-labelledby="screens-heading">
+      <picture class="broadcast">
+        <source type="image/avif" srcset="/assets/station-720.avif 720w, /assets/station-1080.avif 1080w, /assets/station-1600.avif 1600w, /assets/station-2080.avif 2080w" sizes="(max-width: 960px) 92vw, 48vw">
+        <source type="image/webp" srcset="/assets/station-720.webp 720w, /assets/station-1080.webp 1080w, /assets/station-1600.webp 1600w, /assets/station-2080.webp 2080w" sizes="(max-width: 960px) 92vw, 48vw">
+        <img src="/assets/station-1080.jpg" srcset="/assets/station-720.jpg 720w, /assets/station-1080.jpg 1080w, /assets/station-1600.jpg 1600w, /assets/station-2080.jpg 2080w" sizes="(max-width: 960px) 92vw, 48vw" width="1080" height="608" alt="" loading="lazy">
+      </picture>
+      <div class="invitation">
+      <p class="eyebrow">For schools, museums and events</p>
+      <h2 id="screens-heading">Put it on your screen</h2>
+      <p>We can prepare a paid version for your place: full screen, without YouTube around it, with the satellites and explainers that fit your lesson, exhibition or event.</p>
+      <p>Tell us where the screen is, how big it is and when you need it. We will tell you what is possible and what it costs.</p>
+      <p class="screens-action">
+        <a class="button" href="mailto:hello@terrametry.org?subject=Terrametry%20on%20our%20screen">hello@terrametry.org</a>
+      </p>
+      </div>
+    </section>
+
+    <section class="data" id="data" aria-labelledby="data-heading">
+      <h2 id="data-heading">Where the data comes from</h2>
+      <p>Satellite orbits: <a href="https://celestrak.org/">CelesTrak</a>. Distant telescopes: <a href="https://ssd.jpl.nasa.gov/horizons/">NASA/JPL Horizons</a>. Rocket launches: <a href="https://thespacedevs.com/llapi">Launch Library 2</a>. Owners and purposes: <a href="https://planet4589.org/space/gcat/">GCAT, Jonathan C. McDowell</a> (CC BY). Pictures of Earth: NASA Earth Observatory and NASA Goddard Space Flight Center, with Reto Stöckli, Robert Simmon and the Black Marble team.</p>
+      <p class="data-note">Positions are calculated for the current second and are estimates. Don't use them for navigation or safety.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="https://www.youtube.com/@Terrametry">YouTube</a></li>
+        <li><a href="https://x.com/Terrametry">X</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="mailto:hello@terrametry.org">hello@terrametry.org</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
 </html>
