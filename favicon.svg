@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- The logo with wider lines and a larger dot, for browser tabs. -->
+  <style>
+    .globe {
+      fill: #f6faff;
+    }
+    @media (prefers-color-scheme: light) {
+      .globe {
+        fill: #0a1226;
+      }
+    }
+  </style>
+  <mask id="lines" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+    <path d="M0 0H48V48H0Z" fill="#fff" />
+    <path d="M-5.91 30.43 Q18.87 7.97 50.41 12.59 M20.53 14.61 Q29.71 31.86 30.71 57.65" fill="none" stroke="#000" stroke-width="7.37" />
+    <circle cx="41.71" cy="11.83" r="9.21" />
+  </mask>
+  <circle cx="23.14" cy="24.00" r="22.64" class="globe" mask="url(#lines)" />
+  <circle cx="41.71" cy="11.83" r="5.79" fill="#ff8846" />
+</svg>
