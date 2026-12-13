@@ -357,6 +357,106 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .see-item p { margin-top: .65em; }
 .screens, .data { border-top: 1px solid var(--rule); }
 
+/* Pictures from the tour */
+.tour {
+  font-size: clamp(1.05rem, 1.24vw, 1.42rem);
+  letter-spacing: -.01em;
+}
+
+.tour header {
+  margin-inline: var(--edge);
+  border-top: 1px solid var(--rule);
+  padding-block: var(--section) calc(var(--section) * .45);
+  display: grid;
+  grid-template-columns: 54% 39%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tour figure { margin: 0; }
+.tour p { text-wrap: balance; }
+.tour h3 {
+  font-size: clamp(1.55rem, 2.1vw, 2.5rem);
+  letter-spacing: -.035em;
+  line-height: 1.13;
+}
+.tour h3 span { color: var(--accent); }
+.tour .mirror h3 { max-width: 10em; text-wrap: wrap; }
+.tour p span { white-space: nowrap; }
+.tour figcaption p { margin-top: .9em; }
+
+/* Use the open sky for the caption and dissolve the horizon at the bottom. */
+.panorama { display: grid; }
+.panorama picture, .panorama figcaption { grid-area: 1 / 1; }
+.panorama picture {
+  align-self: end;
+  mask-image: linear-gradient(transparent, black 10% 67%, #000b 80%, #0002 94%, transparent);
+}
+/* Earth's edge is so bright that it turns green when it fades. Keep it blue. */
+.fall picture, .rings picture { position: relative; }
+.fall picture::after, .rings picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fff 48%, #6f9cff 78%, #3f74ff 92%);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, #000 46%, transparent 60%);
+}
+.rings picture::after { background: linear-gradient(#fff 72%, #6f9cff 90%); }
+.panorama figcaption {
+  position: relative;
+  align-self: center;
+  margin-left: min(var(--edge), 18vw);
+  width: min(28vw, 22em);
+}
+.panorama h3 { font-size: clamp(1.75rem, 2.95vw, 3.5rem); }
+.fall h3 { min-width: min(9em, 80vw); }
+.fall figcaption { margin-bottom: 12%; }
+.rings figcaption { margin-bottom: 6%; }
+.mirror figcaption {
+  align-self: end;
+  margin-bottom: 35%;
+  width: min(38vw, 26em);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: calc(var(--section) * .65) var(--edge) var(--section);
+}
+.pair figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.pair picture {
+  align-self: end;
+  mask-image: radial-gradient(ellipse closest-side, black 97%, transparent);
+}
+.far picture { width: 90%; margin-inline: auto; }
+.pair figcaption { width: min(90%, 27em); margin: 1.25em auto 0; }
+.tour .mirror { margin-bottom: calc(var(--section) * .5); }
+
+@media (max-width: 960px) {
+  .tour header { display: block; }
+  .tour header p { margin-top: 1.1em; max-width: 36em; }
+}
+
+@media (max-width: 760px) {
+  .tour h2 { font-size: clamp(2.1rem, 7.9vw, 2.65rem); }
+  .panorama, .pair, .pair figure { display: block; }
+  .fall img { aspect-ratio: 5 / 4; }
+  .rings img { aspect-ratio: 9 / 10; }
+  .mirror img { aspect-ratio: 1; }
+  .panorama figcaption, .pair figcaption {
+    width: auto;
+    margin: 1em var(--edge) 0;
+  }
+  .pair { margin: 0; }
+  .pair figure, .pair + .panorama { margin-top: var(--section); }
+  .tour .mirror { margin-bottom: var(--section); }
+}
+
 .screens {
   grid-template-columns: 54% 39%;
   align-items: center;
