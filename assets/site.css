@@ -150,6 +150,17 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 .view picture, .view img { width: 100%; height: 100%; }
 
+/* The turning Earth, drawn over the picture by earth.js */
+.view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s;
+}
+.view canvas.is-ready { opacity: 1; }
+
 .opening::after, .not-found::after {
   content: "";
   inset: 0;
@@ -284,7 +295,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   color: #bac5d4;
 }
 
-.down {
+.down, .motion {
   position: absolute;
   left: var(--edge);
   bottom: clamp(32px, 5vh, 84px);
@@ -298,7 +309,25 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 
 .down::before { transform: rotate(135deg); }
-.down:hover { border-color: currentColor; }
+.down:hover, .motion:hover { border-color: currentColor; }
+
+.motion {
+  left: auto;
+  right: var(--edge);
+  padding: 0;
+  color: inherit;
+  background: #05070b73;
+  cursor: pointer;
+}
+.motion::before {
+  content: "";
+  width: .8em;
+  height: .9em;
+  background: currentColor;
+  clip-path: polygon(8% 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 92% 0, 92% 100%, 8% 100%);
+}
+.is-paused .motion::before { clip-path: polygon(14% 0, 100% 50%, 14% 100%); }
+.is-paused .orbit span { animation-play-state: paused; }
 .down:hover::before { transform: translateY(12%) rotate(135deg); }
 
 /* Leave the external link available while the broadcast is open. */
@@ -307,7 +336,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   justify-content: center;
 }
 
-.opening:has(.is-playing) :is(.view, h1, .lead, .player-note, .down) { display: none; }
+.opening:has(.is-playing) :is(.view, h1, .lead, .player-note, .down, .motion) { display: none; }
 .opening:has(.is-playing) .intro { width: min(100%, max(640px, (100svh - 220px) * 16 / 9)); }
 .actions:has(.is-playing) { flex-direction: column; gap: .5em; margin: 0; }
 .is-playing { width: 100%; }
